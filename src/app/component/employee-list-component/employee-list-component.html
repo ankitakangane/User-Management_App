@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <h2>User Management App</h2>
+
+  <!-- Search -->
+  <input
+    type="text"
+    [(ngModel)]="searchText"
+    placeholder="Search by name/email"
+    class="form-control mb-3"
+  />
+
+  <!-- Add / Edit Form -->
+  <form (ngSubmit)="addEmployee()" class="mb-4">
+    <input type="text" [(ngModel)]="newEmployee.name" name="name" placeholder="Name" class="form-control mb-2" required />
+    <input type="email" [(ngModel)]="newEmployee.email" name="email" placeholder="Email" class="form-control mb-2" required />
+    <input type="text" [(ngModel)]="newEmployee.phone" name="phone" placeholder="Phone" class="form-control mb-2" />
+    <input type="number" [(ngModel)]="newEmployee.salary" name="salary" placeholder="Salary" class="form-control mb-2" />
+
+    <button type="submit" class="btn btn-success">
+      {{ editMode ? 'Update Employee' : 'Add Employee' }}
+    </button>
+    <button type="button" (click)="resetForm()" class="btn btn-secondary ms-2">Reset</button>
+  </form>
+
+  <!-- Employee Table -->
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees | employeeSearch:searchText">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.phone }}</td>
+        <td>{{ emp.salary | currency:'INR' }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm" (click)="editEmployee(emp)">Edit</button>
+          <button class="btn btn-danger btn-sm ms-2" (click)="deleteEmployee(emp.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
